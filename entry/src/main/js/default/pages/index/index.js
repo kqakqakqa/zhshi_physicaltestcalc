@@ -1,8 +1,12 @@
+import UiSizes from "../../UiSizes.js"
+
 export default {
-    data: {
-        title: ""
-    },
-    onInit() {
-        this.title = this.$t('strings.world');
-    }
+  data: {
+    uiSizes: {},
+  },
+  onInit() {
+    UiSizes.init(uiSizes => {
+      this.uiSizes = uiSizes;
+    });
+  }
 }

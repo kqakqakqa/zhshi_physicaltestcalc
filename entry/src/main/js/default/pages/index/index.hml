@@ -1,5 +1,11 @@
-<div class="container">
-    <text class="title">
-        {{ $t('strings.hello') }} {{ title }}
-    </text>
-</div>
+<swiper loop="false" style="width: {{uiSizes.screenWidth}}px; height: {{uiSizes.screenHeight}}px;">
+  <div style="width: {{uiSizes.screenWidth}}px; height: {{uiSizes.screenHeight}}px; align-items: center; justify-content: center;">
+    <text>11231231231</text>
+  </div>
+  <div style="width: {{uiSizes.screenWidth}}px; height: {{uiSizes.screenHeight}}px; align-items: center; justify-content: center;">
+    <text>22345234234234234</text>
+  </div>
+  <div style="width: {{uiSizes.screenWidth}}px; height: {{uiSizes.screenHeight}}px; align-items: center; justify-content: center;">
+    <text>334534534534534</text>
+  </div>
+</swiper>
