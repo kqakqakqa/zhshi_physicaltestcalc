@@ -1,11 +1,101 @@
-<swiper loop="false" style="width: {{uiSizes.screenWidth}}px; height: {{uiSizes.screenHeight}}px;">
-  <div style="width: {{uiSizes.screenWidth}}px; height: {{uiSizes.screenHeight}}px; align-items: center; justify-content: center;">
-    <text>11231231231</text>
+<swiper on:change="calcTotalScore" loop="false" style="width: {{uiSizes.screenWidth}}px; height: {{uiSizes.screenHeight}}px; padding-top: {{(uiSizes.screenHeight - 390) / 2}}px;">
+  <div class="swiper-page">
+    <text class="title" style="margin-top: 30px;">体测成绩计算器</text>
+    <text style="width: 108px; height: 108px; background-color: cornflowerblue; border-radius: 60px; border-width: 6px; border-color: #0b2960; font-size: 38px; padding-top: 23px; text-align: center;">→</text>
   </div>
-  <div style="width: {{uiSizes.screenWidth}}px; height: {{uiSizes.screenHeight}}px; align-items: center; justify-content: center;">
-    <text>22345234234234234</text>
+  <div class="swiper-page">
+    <text class="title">性别</text>
+    <picker-view on:change="onSelect_性别" type="text" range="{{['男','女']}}" class="picker-text"></picker-view>
   </div>
-  <div style="width: {{uiSizes.screenWidth}}px; height: {{uiSizes.screenHeight}}px; align-items: center; justify-content: center;">
-    <text>334534534534534</text>
+  <div class="swiper-page">
+    <text class="title">年级</text>
+    <picker-view on:change="onSelect_年级" type="text" range="{{['大一大二','大三大四']}}" class="picker-text"></picker-view>
+  </div>
+  <div class="swiper-page">
+    <text class="title">身高</text>
+    <div class="picker-digit-wrapper">
+      <picker-view on:change="onSelect_身高_0" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <picker-view on:change="onSelect_身高_1" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <picker-view on:change="onSelect_身高_2" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <text class="unit-len-2">cm</text>
+    </div>
+  </div>
+  <div class="swiper-page">
+    <text class="title">体重</text>
+    <div class="picker-digit-wrapper">
+      <picker-view on:change="onSelect_体重_0" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <picker-view on:change="onSelect_体重_1" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <picker-view on:change="onSelect_体重_2" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <text class="unit-len-2">kg</text>
+    </div>
+    <text class="score" style="height: 96px;">BMI：{{bmi}}{{lf}}得分：{{score_bmi}}</text>
+  </div>
+  <div class="swiper-page">
+    <text class="title">肺活量</text>
+    <div class="picker-digit-wrapper">
+      <picker-view on:change="onSelect_肺活量_0" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <picker-view on:change="onSelect_肺活量_1" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <picker-view on:change="onSelect_肺活量_2" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <picker-view on:change="onSelect_肺活量_3" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <text class="unit-len-2">ml</text>
+    </div>
+    <text class="score">得分：{{score_肺活量}}</text>
+  </div>
+  <div class="swiper-page">
+    <text class="title">坐位体前屈</text>
+    <div class="picker-digit-wrapper">
+      <picker-view on:change="onSelect_坐位体前屈_0" type="text" range="{{['+','-']}}" selected="0" class="picker-digit"></picker-view>
+      <picker-view on:change="onSelect_坐位体前屈_1" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <picker-view on:change="onSelect_坐位体前屈_2" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <text class="unit-len-0">.</text>
+      <picker-view on:change="onSelect_坐位体前屈_3" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <text class="unit-len-2">cm</text>
+    </div>
+    <text class="score">得分：{{score_坐位体前屈}}</text>
+  </div>
+  <div class="swiper-page">
+    <text class="title">立定跳远</text>
+    <div class="picker-digit-wrapper">
+      <picker-view on:change="onSelect_立定跳远_0" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <picker-view on:change="onSelect_立定跳远_1" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <picker-view on:change="onSelect_立定跳远_2" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <text class="unit-len-2">cm</text>
+    </div>
+    <text class="score">得分：{{score_立定跳远}}</text>
+  </div>
+  <div class="swiper-page">
+    <text class="title">50米跑</text>
+    <div class="picker-digit-wrapper">
+      <picker-view on:change="onSelect_五十米跑_0" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <picker-view on:change="onSelect_五十米跑_1" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <text class="unit-len-0">.</text>
+      <picker-view on:change="onSelect_五十米跑_2" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <text class="unit-len-1">s</text>
+    </div>
+    <text class="score">得分：{{score_五十米跑}}</text>
+  </div>
+  <div class="swiper-page">
+    <text class="title">{{isMale ? '1000米跑' : '800米跑'}}</text>
+    <div class="picker-digit-wrapper">
+      <picker-view on:change="onSelect_耐力跑_0" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <text class="unit-len-0">'</text>
+      <picker-view on:change="onSelect_耐力跑_1" type="text" range="{{['0','1','2','3','4','5']}}" selected="0" class="picker-digit"></picker-view>
+      <picker-view on:change="onSelect_耐力跑_2" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <text class="unit-len-1">"</text>
+    </div>
+    <text class="score" style="height: {{bonusScore_耐力跑 ? 96 : 48}}px;">得分：{{score_耐力跑}}{{bonusScore_耐力跑 ? (lf + "加分：" + bonusScore_耐力跑) : ""}}</text>
+  </div>
+  <div class="swiper-page">
+    <text class="title">{{isMale ? '引体向上' : '一分钟仰卧起坐'}}</text>
+    <div class="picker-digit-wrapper">
+      <picker-view on:change="onSelect_引体向上仰卧起坐_0" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <picker-view on:change="onSelect_引体向上仰卧起坐_1" type="text" range="{{numbers}}" selected="0" class="picker-digit"></picker-view>
+      <text class="unit-len-2">次</text>
+    </div>
+    <text class="score" style="height: {{bonusScore_引体向上仰卧起坐 ? 96 : 48}}px;">得分：{{score_引体向上仰卧起坐}}{{bonusScore_引体向上仰卧起坐 ? (lf + "加分：" + bonusScore_引体向上仰卧起坐) : ""}}</text>
+  </div>
+  <div class="swiper-page">
+    <text class="title">总成绩</text>
+    <text style="width: 168px; height: 168px; background-color: cornflowerblue; border-radius: 90px; border-width: 6px; border-color: #0b2960; font-size: 38px; padding-top: 53px; text-align: center;">{{totalScore}}</text>
   </div>
 </swiper>

@@ -1,0 +1,70 @@
+.swiper-page {
+  width: 466px;
+  height: 390px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* background-color: blueviolet; */
+}
+
+.title {
+  height: 48px;
+  margin-bottom: 18px;
+  /* background-color: blue; */
+  font-size: 38px;
+}
+
+.score {
+  height: 48px;
+  margin-top: 18px;
+  font-size: 30px;
+  color: #888;
+  text-align: center;
+}
+
+.picker-text {
+  width: 276px;
+  height: 120px;
+  background-color: #181818;
+  /* background-color: olive; */
+  border-radius: 18px;
+  border-color: #111;
+  border-width: 6px;
+}
+
+.picker-digit-wrapper {
+  width: 276px;
+  height: 120px;
+  justify-content: center;
+  background-color: #181818;
+  border-radius: 18px;
+  border-color: #111;
+  border-width: 6px;
+}
+
+.picker-digit {
+  width: 45px;
+  height: 120px;
+  background-color: transparent;
+  /* background-color: olive; */
+}
+
+.unit-len-2 {
+  width: 60px;
+  margin-top: 36px;
+  margin-left: 6px;
+  font-size: 38px;
+}
+
+.unit-len-1 {
+  width: 30px;
+  margin-top: 36px;
+  margin-left: 6px;
+  font-size: 38px;
+}
+
+.unit-len-0 {
+  width: 12px;
+  margin-top: 36px;
+  font-size: 38px;
+}

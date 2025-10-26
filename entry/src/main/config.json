@@ -4,7 +4,7 @@
     "vendor": "example",
     "version": {
       "code": 0,
-      "name": "1.0.0"
+      "name": "1.0.20251026"
     }
   },
   "deviceConfig": {
@@ -22,7 +22,7 @@
       {
         "name": "default",
         "icon": "$media:icon",
-        "label": "$string:entry_MainAbility",
+        "label": "$string:zhshi_physicaltestcalc",
         "type": "page"
       }
     ],
